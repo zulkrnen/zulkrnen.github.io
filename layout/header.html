@@ -1,0 +1,61 @@
+        <header class="w-full flex items-center justify-between relative">
+            <!-- Signature / Brand Logo on Top Left -->
+<!--            <a href="#" onclick="switchView('home')" class="group flex items-center space-x-2 text-white focus:outline-none" aria-label="Zulkrnen Home">
+                <span class="font-signature text-xs sm:text-sm md:text-base font-normal tracking-[0.25em] text-slate-300 group-hover:text-white transition-colors duration-500">
+                    haider
+                </span>
+                <span class="w-1 h-1 rounded-full bg-slate-500 group-hover:bg-white group-hover:shadow-[0_0_8px_rgba(255,255,255,0.8)] transition-all duration-500"></span>
+            </a>
+
+ -->
+            <a href="#" onclick="event.preventDefault(); switchView('home'); toggleStatementModal();" class="group flex items-center space-x-2 text-white focus:outline-none" aria-label="Zulkrnen Home">
+                <span class="font-signature text-xs sm:text-sm md:text-base font-normal tracking-[0.25em] text-slate-300 group-hover:text-white transition-colors duration-500">
+                    haider
+                </span>
+                <span class="w-1 h-1 rounded-full bg-slate-500 group-hover:bg-white group-hover:shadow-[0_0_8px_rgba(255,255,255,0.8)] transition-all duration-500"></span>
+            </a>
+            
+            <!-- Right Controls: Status + Mobile Collapsible Nav Button -->
+            <div class="flex items-center space-x-3">
+                <!-- Status Indicator (Hidden on Mobile) -->
+                <div class="hidden sm:flex items-center space-x-2 px-3 py-1 rounded-full glass-btn text-[11px] font-mono tracking-[0.2em] text-slate-400 uppercase">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.6)] animate-pulse"></span>
+                    <span id="status-text">Home</span>
+                </div>
+
+                <!-- Mobile Navigation Toggle Wrapper -->
+                <div class="relative md:hidden">
+                    <button id="mobile-nav-toggle" onclick="toggleMobileNav()" aria-label="Toggle Navigation" class="glass-btn w-9 h-9 rounded-lg flex items-center justify-center text-slate-400 hover:text-white z-50 relative">
+                        <i id="mobile-nav-icon" class="fa-solid fa-compass text-xs transition-transform duration-300"></i>
+                    </button>
+
+                    <!-- Mobile Collapsible Navigation Dropdown -->
+                    <div id="mobile-nav-menu" class="collapsible-container collapsible-closed absolute top-0 right-0 border-white/10 rounded-xl z-50 flex flex-col space-y-2">                      
+                        <button onclick="switchView('home'); toggleMobileNav();" class="nav-block-home glass-btn w-9 h-9 rounded-lg flex items-center justify-center text-slate-400 hover:text-white">
+                            <i class="fa-solid fa-compass text-xs"></i>
+                        </button>
+                        <button onclick="switchView('home'); toggleMobileNav();" class="nav-block-home glass-btn w-9 h-9 rounded-lg flex items-center justify-center text-slate-400 hover:text-white">
+                            <i class="fa-solid fa-house text-xs"></i>
+                        </button>
+                        <button onclick="switchView('projects'); toggleMobileNav();" class="nav-block-projects glass-btn w-9 h-9 rounded-lg flex items-center justify-center text-slate-400 hover:text-white">
+                            <i class="fa-solid fa-code text-xs"></i>
+                        </button>
+                        <button onclick="switchView('skills'); toggleMobileNav();" class="nav-block-skills glass-btn w-9 h-9 rounded-lg flex items-center justify-center text-slate-400 hover:text-white">
+                            <i class="fa-solid fa-microchip text-xs"></i>
+                        </button>
+                        <button onclick="switchView('education'); toggleMobileNav();" class="nav-block-education glass-btn w-9 h-9 rounded-lg flex items-center justify-center text-slate-400 hover:text-white">
+                            <i class="fa-solid fa-graduation-cap text-xs"></i>
+                        </button>
+                        <button onclick="switchView('research'); toggleMobileNav();" class="nav-block-research glass-btn w-9 h-9 rounded-lg flex items-center justify-center text-slate-400 hover:text-white">
+                            <i class="fa-solid fa-book-open text-xs"></i>
+                        </button>
+                        <button onclick="switchView('experience'); toggleMobileNav();" class="nav-block-experience glass-btn w-9 h-9 rounded-lg flex items-center justify-center text-slate-400 hover:text-white">
+                            <i class="fa-solid fa-briefcase text-xs"></i>
+                        </button>
+                        <button onclick="switchView('interests'); toggleMobileNav();" class="nav-block-interests glass-btn w-9 h-9 rounded-lg flex items-center justify-center text-slate-400 hover:text-white">
+                            <i class="fa-solid fa-heart text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>

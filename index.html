@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syed Zulqarnain Haider</title>
+    <link rel="icon" type="image/x-icon" href="zh-tealpurple.png">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome 6 for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Syne, Plus Jakarta Sans, Outfit, Cinzel --> 
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Syne:wght@700&family=Outfit:wght@200;300;400;500;600;700&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="h-full w-full overflow-hidden relative select-none selection:bg-slate-700 selection:text-white">
+
+    <!-- Deep Ambient Dynamic Canvas Background -->
+    <canvas id="ambient-canvas" class="fixed inset-0 w-full h-full pointer-events-none -z-30"></canvas>
+
+    <!-- Dark Vignette and Fine Noise Grain Layer -->
+    <div class="fixed inset-0 vignette-overlay pointer-events-none -z-20"></div>
+    <div class="fixed inset-0 grain-bg pointer-events-none -z-10"></div>
+
+    <div class="relative z-10 h-full w-full flex flex-col justify-between p-5 pt-8 sm:p-6 md:p-8 lg:p-10">
+
+        <!-- Header Navigation -->
+<div data-include="layout/header.html"></div>
+
+        <main id="main-viewport" class="flex-1 flex flex-col items-center justify-center text-center px-1 sm:px-4 my-auto w-full relative overflow-hidden pt-4 sm:pt-0">
+            
+            <!-- HOME VIEW -->
+    <div data-include="sections/home.html"></div>
+
+            <!-- PROJECTS VIEW -->
+    <div data-include="sections/projects.html"></div>
+
+            <!-- SKILLS VIEW -->
+    <div data-include="sections/skills.html"></div>
+
+            <!-- EDUCATION VIEW -->
+    <div data-include="sections/education.html"></div>
+
+            <!-- RESEARCH VIEW -->
+    <div data-include="sections/research.html"></div>
+
+            <!-- EXPERIENCE VIEW -->
+    <div data-include="sections/experience.html"></div>
+
+            <!-- INTERESTS VIEW -->
+    <div data-include="sections/interests.html"></div>
+        </main>
+
+        <!-- Right Side Vertical Navigation Sidebar (Desktop) -->
+        <div class="hidden md:flex fixed right-6 top-1/2 -translate-y-1/2 flex-col space-y-3 z-30">
+            <button id="nav-home" onclick="switchView('home')" title="Home" class="nav-block-home  w-11 h-11 flex items-center justify-center text-slate-400 hover:text-white group relative active">
+                <i class="fa-solid fa-house text-xs"></i>
+                <span class="absolute right-full mr-3 px-2 py-1 bg-[#0c0f16]/5 text-white text-[10px] font-mono uppercase tracking-widest rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">Home</span>
+            </button>
+            <button id="nav-projects" onclick="switchView('projects')" title="Projects" class="nav-block-projects w-11 h-11 flex items-center justify-center text-slate-400 hover:text-white group relative">
+                <i class="fa-solid fa-code text-xs"></i>
+                <span class="absolute right-full mr-3 px-2 py-1 bg-[#0c0f16]/5 text-white text-[10px] font-mono uppercase tracking-widest rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">Projects</span>
+            </button>
+            <button id="nav-skills" onclick="switchView('skills')" title="Skills" class="nav-block-skills w-11 h-11 flex items-center justify-center text-slate-400 hover:text-white group relative">
+                <i class="fa-solid fa-microchip text-xs"></i>
+                <span class="absolute right-full mr-3 px-2 py-1 bg-[#0c0f16]/5 text-white text-[10px] font-mono uppercase tracking-widest rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">Skills</span>
+            </button>
+            <button id="nav-education" onclick="switchView('education')" title="Education" class="nav-block-education w-11 h-11 flex items-center justify-center text-slate-400 hover:text-white group relative">
+                <i class="fa-solid fa-graduation-cap text-xs"></i>
+                <span class="absolute right-full mr-3 px-2 py-1 bg-[#0c0f16]/5 text-white text-[10px] font-mono uppercase tracking-widest rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">Education</span>
+            </button>
+            <button id="nav-research" onclick="switchView('research')" title="Research" class="nav-block-research w-11 h-11 flex items-center justify-center text-slate-400 hover:text-white group relative">
+                <i class="fa-solid fa-book-open text-xs"></i>
+                <span class="absolute right-full mr-3 px-2 py-1 bg-[#0c0f16]/5 text-white text-[10px] font-mono uppercase tracking-widest rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">Research</span>
+            </button>
+            <button id="nav-experience" onclick="switchView('experience')" title="Experience" class="nav-block-experience w-11 h-11 flex items-center justify-center text-slate-400 hover:text-white group relative">
+                <i class="fa-solid fa-briefcase text-xs"></i>
+                <span class="absolute right-full mr-3 px-2 py-1 bg-[#0c0f16]/5 text-white text-[10px] font-mono uppercase tracking-widest rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">Experience</span>
+            </button>
+            <button id="nav-interests" onclick="switchView('interests')" title="Interests" class="nav-block-interests w-11 h-11 flex items-center justify-center text-slate-400 hover:text-white group relative">
+                <i class="fa-solid fa-heart text-xs"></i>
+                <span class="absolute right-full mr-3 px-2 py-1 bg-[#0c0f16]/5 text-white text-[10px] font-mono uppercase tracking-widest rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">Interests</span>
+            </button>
+        </div>
+
+<div data-include="layout/footer.html"></div>
+
+    </div>
+
+
+
+
+
+
+
+
+
+<!-- REFINED EDITORIAL PERSONAL STATEMENT MODAL -->
+<div data-include="layout/statement-modal.html"></div>
+
+
+
+
+
+    <!-- EXORIOS & CREDITS (COLOPHON) MODAL -->
+<div data-include="layout/colophon-modal.html"></div>
+
+
+
+    
+
+<script type="module" src="js/main.js"></script>
+    
+</body>
+</html>
+
