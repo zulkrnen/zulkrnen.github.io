@@ -1,5 +1,5 @@
 // Desktop: three separate scrolls down on the home page open the void.
-const ALTEREGO_URL = '/v2/alterEgo/index.html';
+const ALTEREGO_URL = 'alterEgo/index.html';
 
 const dots = document.body.appendChild(document.createElement('div'));
 dots.style.cssText = 'position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:40;pointer-events:none';
